@@ -1,0 +1,937 @@
+/* @theme imanect */
+/*
+ * imanect Slide Template — Marp theme
+ * 想像力で未来をつなげる / Imagination × Technology
+ *
+ * Token source: design.imanect.app/design-system (colors, typography)
+ * All hex values below are verbatim from the design system.
+ */
+
+@import 'default';
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Local @font-face fallback: populated by `npm run setup:fonts`.
+   When local files exist, they take precedence over the Google Fonts @import above. */
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/NotoSansJP-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/NotoSansJP-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/NotoSansJP-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/NotoSansJP-Bold.woff2') format('woff2');
+}
+
+/* ============================================================
+ * Design Tokens
+ * ============================================================ */
+:root {
+  /* Brand
+   * --ds-ink   foreground for headings / 強調 / KPI数値 / ロゴ着色 — 公式アイコンと同色
+   * --ds-navy  暗色スライド背景 (title / section / closing / bg-navy)
+   * --ds-sky   アクセント (links / TOC番号 / .btn.outline / .chip.sky のみ)
+   */
+  --ds-ink:  #042433;
+  --ds-navy: #0D1B2A;
+  --ds-sky:  #4A82BF;
+
+  /* Neutrals */
+  --ds-gray-50:  #F8FAFC;
+  --ds-gray-100: #F1F5F9;
+  --ds-gray-200: #E2E8F0;
+  --ds-gray-300: #CBD5E1;
+  --ds-gray-400: #94A3B8;
+  --ds-gray-500: #64748B;
+  --ds-gray-600: #475569;
+  --ds-gray-700: #334155;
+  --ds-gray-800: #1E293B;
+  --ds-gray-900: #0F172A;
+
+  /* Semantic */
+  --ds-destructive: #EF4444;
+  --ds-success:     #10B981;
+  --ds-warning:     #F59E0B;
+  --ds-info:        #3B82F6;
+
+  /* Typography */
+  --ff: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN',
+        'Yu Gothic UI', Meiryo, system-ui, sans-serif;
+  --ff-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', Consolas, monospace;
+
+  --fs-display:   60px;
+  --fs-h1:        48px;
+  --fs-h2:        36px;
+  --fs-h3:        30px;
+  --fs-h4:        24px;
+  --fs-body-lg:   18px;
+  --fs-body:      16px;
+  --fs-body-sm:   14px;
+  --fs-caption:   12px;
+
+  --lh-tight:  1.25;
+  --lh-normal: 1.55;
+  --lh-relax:  1.7;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(4, 36, 51, 0.06);
+  --shadow-md: 0 2px 8px rgba(4, 36, 51, 0.08);
+
+  /* Logo — embedded as data URI so it resolves regardless of output location.
+     If you edit assets/logo/imanect-icon.svg, also update this data URI. */
+  --logo-mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23000' stroke-width='6' stroke-linecap='butt' stroke-linejoin='miter'%3E%3Crect x='35' y='35' width='62' height='62' rx='10' ry='10'/%3E%3Crect x='3' y='3' width='80' height='80' rx='13' ry='13'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ============================================================
+ * Base slide
+ * ============================================================ */
+section {
+  width: 1280px;
+  height: 720px;
+  padding: 56px 72px 72px;
+  font-family: var(--ff);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-normal);
+  color: var(--ds-gray-700);
+  background: #FFFFFF;
+  letter-spacing: 0.01em;
+  /* Force background colors to render in PDF/print. */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--sp-5);
+}
+
+/* ============================================================
+ * Headings
+ * ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ds-ink);
+  line-height: var(--lh-tight);
+  letter-spacing: 0;
+  margin: 0;
+  font-style: normal;
+}
+h1 { font-size: var(--fs-h1); font-weight: 700; }
+h2 {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--ds-gray-200);
+}
+/* H2 accent bar — content slide anchor. Suppressed on hero / dark / centered slides. */
+section > h2:first-of-type::before,
+section > h2:first-child::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  background: var(--ds-ink);
+  margin-bottom: var(--sp-3);
+}
+h3 { font-size: var(--fs-h3); font-weight: 600; }
+h4 { font-size: var(--fs-h4); font-weight: 600; }
+h5 { font-size: var(--fs-body-lg); font-weight: 600; }
+h6 {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--ds-gray-500);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+ * Inline & basic blocks
+ * ============================================================ */
+p { margin: 0; }
+strong { font-weight: 700; color: var(--ds-ink); }
+em { font-style: italic; color: var(--ds-gray-600); }
+small, .caption { font-size: var(--fs-caption); color: var(--ds-gray-500); }
+a {
+  color: var(--ds-sky);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+a:hover { color: var(--ds-ink); }
+
+ul, ol {
+  margin: 0;
+  padding-left: 1.5em;
+  line-height: var(--lh-relax);
+}
+ul li { list-style: none; position: relative; padding-left: var(--sp-5); }
+ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  height: 1.5px;
+  background: var(--ds-ink);
+}
+ul li + li { margin-top: var(--sp-2); }
+ol { padding-left: 1.4em; }
+ol li + li { margin-top: var(--sp-2); }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--ds-gray-200);
+  margin: var(--sp-5) 0;
+}
+
+/* ============================================================
+ * Code
+ * ============================================================ */
+code {
+  font-family: var(--ff-mono);
+  font-size: 0.92em;
+  background: var(--ds-gray-100);
+  color: var(--ds-ink);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+pre {
+  background: var(--ds-gray-900);
+  color: var(--ds-gray-100);
+  padding: var(--sp-5);
+  border-radius: var(--radius-md);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-body-sm);
+  line-height: 1.55;
+  overflow-x: auto;
+  margin: 0;
+}
+pre code { background: transparent; color: inherit; padding: 0; }
+.code-cap {
+  font-size: var(--fs-caption);
+  color: var(--ds-gray-500);
+  margin-top: var(--sp-2);
+}
+
+/* ============================================================
+ * Tables
+ * テーブルは自然幅。`.wide` で 100% に拡張、`.fixed` で等幅。
+ * ============================================================ */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-body-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--ds-gray-200);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  max-width: 100%;
+}
+/* .wide / .fixed は marp の SVG foreignObject 内では cell が伸びないため、
+   現状は割り切って自然幅のみサポート。広げたい場合は cols-2 / cols-3 の中に置く */
+thead th {
+  background: var(--ds-ink);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-align: left;
+  padding: var(--sp-3) var(--sp-4);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+thead th + th { border-left: 1px solid rgba(255, 255, 255, 0.08); }
+tbody td {
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--ds-gray-200);
+  color: var(--ds-gray-700);
+  font-variant-numeric: tabular-nums;
+}
+tbody td + td { border-left: 1px solid var(--ds-gray-100); }
+tbody tr:nth-child(even) td { background: var(--ds-gray-50); }
+
+/* ============================================================
+ * Blockquote
+ * ============================================================ */
+blockquote {
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5);
+  border-left: 3px solid var(--ds-ink);
+  background: var(--ds-gray-50);
+  color: var(--ds-gray-700);
+  font-style: normal;
+}
+
+/* ============================================================
+ * Marp header / footer / page number
+ * ============================================================ */
+header {
+  position: absolute;
+  top: 20px;
+  left: 72px;
+  right: 72px;
+  font-size: var(--fs-caption);
+  color: var(--ds-gray-500);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+header::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  -webkit-mask: var(--logo-mask);
+          mask: var(--logo-mask);
+  background-color: var(--ds-gray-500);
+  flex-shrink: 0;
+}
+footer {
+  position: absolute;
+  bottom: 24px;
+  left: 72px;
+  right: 72px;
+  font-size: var(--fs-caption);
+  color: var(--ds-gray-400);
+  display: flex;
+  justify-content: space-between;
+}
+section::after {
+  /* Marp injects pagination via [data-marpit-pagination]. We restyle it. */
+  position: absolute;
+  bottom: 24px;
+  right: 72px;
+  font-size: var(--fs-caption);
+  color: var(--ds-gray-500);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  content: attr(data-marpit-pagination) ' / ' attr(data-marpit-pagination-total);
+}
+
+/* ============================================================
+ * Slide layouts (used via <!-- _class: ... -->)
+ * ============================================================ */
+
+/* 1. Title slide — 単色ベースに極薄リニアのみ。ラジアル多重はAIテンプレ感の元凶 */
+section.title {
+  background: linear-gradient(180deg, var(--ds-ink) 0%, var(--ds-navy) 100%);
+  color: #FFFFFF;
+  justify-content: center;
+  padding: 80px 96px;
+  gap: var(--sp-3);
+}
+section.title h1 {
+  color: #FFFFFF;
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+section.title h1::before { display: none; }
+section.title h2 {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  border: none;
+  padding: 0;
+  margin-top: var(--sp-4);
+}
+section.title h2::before, section.title h2::after { display: none; }
+section.title p, section.title small {
+  color: rgba(255, 255, 255, 0.62);
+}
+section.title .tagline {
+  display: inline-block;
+  margin-top: var(--sp-6);
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-size: var(--fs-body-sm);
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.04em;
+}
+section.title::after,
+section.title header,
+section.title footer { display: none; }
+section.title .accent-bar {
+  width: 40px;
+  height: 2px;
+  background: #FFFFFF;
+  margin-bottom: var(--sp-5);
+}
+
+/* 2. Section divider */
+section.section {
+  background: var(--ds-navy);
+  color: #FFFFFF;
+  justify-content: center;
+  padding: 80px 96px;
+}
+section.section .section-no {
+  font-size: 120px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.10);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+section.section h1 {
+  color: #FFFFFF;
+  font-size: var(--fs-display);
+  margin-top: var(--sp-4);
+  letter-spacing: -0.01em;
+}
+section.section h2 {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: var(--fs-h4);
+  font-weight: 400;
+  border: none;
+  padding: 0;
+  margin-top: var(--sp-3);
+}
+section.section h2::before, section.section h2::after { display: none; }
+section.section::after,
+section.section header,
+section.section footer { display: none; }
+
+/* 6. Centered slide */
+section.centered {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+section.centered h1, section.centered h2 { text-align: center; }
+section.centered h2 { border: none; padding: 0; }
+section.centered h2::before, section.centered h2::after { display: none; }
+
+/* 7. Full-bleed image slide */
+section.bleed {
+  padding: 0;
+  color: #FFFFFF;
+  background: var(--ds-navy);
+}
+section.bleed .bleed-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 27, 42, 0) 35%, rgba(4, 36, 51, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 64px 80px;
+  gap: var(--sp-3);
+}
+section.bleed h1 {
+  color: #FFFFFF;
+  font-size: var(--fs-display);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+section.bleed h1::before { display: none; }
+section.bleed p { color: rgba(255, 255, 255, 0.85); font-size: var(--fs-body-lg); max-width: 60ch; }
+section.bleed header,
+section.bleed footer,
+section.bleed::after { display: none; }
+
+/* 30. Closing slide */
+section.closing {
+  background: linear-gradient(180deg, var(--ds-navy) 0%, var(--ds-ink) 100%);
+  color: #FFFFFF;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px;
+}
+section.closing h1 {
+  color: #FFFFFF;
+  font-size: var(--fs-display);
+  letter-spacing: -0.01em;
+}
+section.closing h1::before { display: none; }
+section.closing h2 {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  border: none;
+  padding: 0;
+  margin-top: var(--sp-4);
+}
+section.closing h2::before, section.closing h2::after { display: none; }
+section.closing p { color: rgba(255, 255, 255, 0.78); margin-top: var(--sp-4); }
+section.closing .contact {
+  margin-top: var(--sp-6);
+  font-size: var(--fs-body-lg);
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.02em;
+}
+section.closing::after,
+section.closing header,
+section.closing footer { display: none; }
+
+/* Background variants */
+section.bg-muted   { background: var(--ds-gray-50); }
+section.bg-navy    { background: var(--ds-navy); color: rgba(255, 255, 255, 0.88); }
+section.bg-navy h1, section.bg-navy h2, section.bg-navy h3, section.bg-navy h4 { color: #FFFFFF; }
+section.bg-navy h2 { border-bottom-color: rgba(255, 255, 255, 0.16); }
+section.bg-navy h2::before { background: #FFFFFF; }
+section.bg-navy header, section.bg-navy footer { color: rgba(255, 255, 255, 0.45); }
+section.bg-navy header::before { background-color: rgba(255, 255, 255, 0.5); }
+section.bg-navy::after { color: rgba(255, 255, 255, 0.5); }
+section.bg-navy a { color: #FFFFFF; }
+section.bg-navy strong { color: #FFFFFF; }
+section.bg-navy code { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+section.bg-navy table { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.12); }
+section.bg-navy tbody td { color: rgba(255, 255, 255, 0.85); border-top-color: rgba(255, 255, 255, 0.10); }
+section.bg-navy tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.04); }
+
+/* ============================================================
+ * Components
+ * ============================================================ */
+
+/* 3, 4, 5. Multi-column */
+.cols-2     { display: grid; grid-template-columns: 1fr 1fr;       gap: var(--sp-7); align-items: start; }
+.cols-3     { display: grid; grid-template-columns: 1fr 1fr 1fr;   gap: var(--sp-6); align-items: start; }
+.cols-30-70 { display: grid; grid-template-columns: 30% 1fr;       gap: var(--sp-7); align-items: start; }
+.cols-70-30 { display: grid; grid-template-columns: 1fr 30%;       gap: var(--sp-7); align-items: start; }
+.cols-2 > *, .cols-3 > *, .cols-30-70 > *, .cols-70-30 > * { min-width: 0; }
+
+/* 8. Lead paragraph */
+.lead {
+  font-size: var(--fs-body-lg);
+  font-weight: 400;
+  color: var(--ds-gray-600);
+  line-height: var(--lh-relax);
+  max-width: 60ch;
+}
+
+/* 10. Numbered steps — sky円アイコンは廃止し、左罫線 + decimal-leading-zero 番号で連続性を表現 */
+ol.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-4);
+  counter-reset: step;
+}
+ol.steps li {
+  position: relative;
+  padding: var(--sp-2) var(--sp-5) var(--sp-2) calc(var(--sp-7) + 4px);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--ds-gray-200);
+  border-radius: 0;
+  counter-increment: step;
+  margin: 0;
+}
+ol.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: var(--sp-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ds-ink);
+  font-weight: 700;
+  font-size: var(--fs-body-lg);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Horizontal steps variant */
+ol.steps.horizontal { grid-auto-flow: column; grid-auto-columns: 1fr; }
+ol.steps.horizontal li {
+  padding: calc(var(--sp-7) + 4px) var(--sp-3) var(--sp-3);
+  text-align: center;
+  border-left: 0;
+  border-top: 1px solid var(--ds-gray-200);
+}
+ol.steps.horizontal li::before { left: 0; top: var(--sp-3); transform: none; }
+
+/* 11. Definition list */
+dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-3) var(--sp-5); margin: 0; }
+dl.defs dt { font-weight: 700; color: var(--ds-ink); font-style: normal; }
+dl.defs dd { margin: 0; color: var(--ds-gray-700); font-style: normal; }
+
+/* 12. Pull quote */
+blockquote.pull {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ds-ink);
+  position: relative;
+  padding-left: var(--sp-7);
+}
+blockquote.pull::before {
+  content: '\201C';
+  position: absolute;
+  left: 0;
+  top: -0.15em;
+  font-size: 64px;
+  color: var(--ds-gray-300);
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+blockquote.pull cite, blockquote.pull .attr {
+  display: block;
+  margin-top: var(--sp-4);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  font-style: normal;
+  color: var(--ds-gray-500);
+}
+blockquote.pull cite::before, blockquote.pull .attr::before { content: '— '; }
+
+/* 14, 15. KPI card / stat row */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-5);
+}
+.kpi {
+  padding: var(--sp-5);
+  background: #FFFFFF;
+  border: 1px solid var(--ds-gray-200);
+  border-radius: var(--radius-sm);
+  position: relative;
+}
+.kpi .kpi-label {
+  font-size: var(--fs-caption);
+  color: var(--ds-gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+.kpi .kpi-value {
+  display: block;
+  margin-top: var(--sp-2);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.kpi .kpi-unit {
+  font-size: var(--fs-body-lg);
+  font-weight: 500;
+  color: var(--ds-gray-500);
+  margin-left: 4px;
+}
+.kpi .kpi-delta {
+  display: inline-block;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+.kpi .kpi-delta.up   { color: var(--ds-success); background: rgba(16, 185, 129, 0.10); }
+.kpi .kpi-delta.down { color: var(--ds-destructive); background: rgba(239, 68, 68, 0.10); }
+.kpi .kpi-delta.flat { color: var(--ds-gray-500); background: var(--ds-gray-100); }
+.kpi.accent {
+  background: var(--ds-ink);
+  border-color: var(--ds-ink);
+}
+.kpi.accent .kpi-label, .kpi.accent .kpi-unit { color: rgba(255, 255, 255, 0.7); }
+.kpi.accent .kpi-value { color: #FFFFFF; }
+
+/* 17. Inline bar chart */
+.bars { display: grid; gap: var(--sp-3); }
+.bar { display: grid; grid-template-columns: 140px 1fr 56px; gap: var(--sp-4); align-items: center; font-size: var(--fs-body-sm); }
+.bar .bar-label { color: var(--ds-gray-700); font-weight: 500; }
+.bar .bar-track {
+  height: 12px;
+  background: var(--ds-gray-100);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.bar .bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--ds-ink);
+  border-radius: 999px;
+}
+.bar .bar-value { color: var(--ds-ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* 18–22. Callouts — 円形アイコンを廃止し、左罫線 + 大文字ラベルだけで意味を伝える */
+.callout {
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--ds-info);
+  background: rgba(59, 130, 246, 0.06);
+  color: var(--ds-gray-700);
+  line-height: var(--lh-normal);
+}
+.callout .callout-title {
+  display: block;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ds-ink);
+  margin-bottom: var(--sp-2);
+}
+.callout.info    { border-color: var(--ds-info);        background: rgba(59, 130, 246, 0.06); }
+.callout.success { border-color: var(--ds-success);     background: rgba(16, 185, 129, 0.06); }
+.callout.warning { border-color: var(--ds-warning);     background: rgba(245, 158, 11, 0.08); }
+.callout.danger  { border-color: var(--ds-destructive); background: rgba(239, 68, 68, 0.06); }
+.callout.tip     { border-color: var(--ds-ink);         background: var(--ds-gray-50); }
+
+/* 23. TOC */
+.toc {
+  display: grid;
+  gap: var(--sp-3);
+  counter-reset: tocitem;
+}
+.toc-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: var(--sp-4);
+  align-items: baseline;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--ds-gray-200);
+  counter-increment: tocitem;
+}
+.toc-item::before {
+  content: counter(tocitem, decimal-leading-zero);
+  color: var(--ds-sky);
+  font-weight: 700;
+  font-size: var(--fs-h4);
+  font-variant-numeric: tabular-nums;
+}
+.toc-item .toc-title { color: var(--ds-ink); font-weight: 600; font-size: var(--fs-body-lg); }
+.toc-item .toc-page  { color: var(--ds-gray-400); font-size: var(--fs-body-sm); font-variant-numeric: tabular-nums; }
+
+/* 24. Agenda with current highlight */
+ol.agenda {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  counter-reset: ag;
+}
+ol.agenda li {
+  position: relative;
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-8);
+  border-radius: var(--radius-md);
+  color: var(--ds-gray-500);
+  counter-increment: ag;
+  margin: 0;
+  font-size: var(--fs-body-lg);
+}
+ol.agenda li::before {
+  content: counter(ag, decimal-leading-zero);
+  position: absolute;
+  left: var(--sp-4);
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: var(--ds-gray-300);
+  font-variant-numeric: tabular-nums;
+}
+ol.agenda li.current {
+  background: var(--ds-gray-50);
+  color: var(--ds-ink);
+  font-weight: 600;
+  border-left: 3px solid var(--ds-ink);
+  padding-left: calc(var(--sp-8) - 3px);
+}
+ol.agenda li.current::before { color: var(--ds-ink); }
+ol.agenda li.done {
+  color: var(--ds-gray-400);
+  text-decoration: line-through;
+  text-decoration-color: var(--ds-gray-400);
+  text-decoration-thickness: 1.5px;
+  font-weight: 400;
+}
+ol.agenda li.done::before { color: var(--ds-gray-300); }
+
+/* 25. Breadcrumb */
+nav.crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-caption);
+  color: var(--ds-gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+nav.crumb span + span::before {
+  content: '\203A';
+  margin-right: var(--sp-2);
+  color: var(--ds-gray-300);
+}
+nav.crumb span.current { color: var(--ds-ink); font-weight: 700; }
+
+/* 29. Comparison table */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-5);
+}
+.compare > div {
+  background: var(--ds-gray-50);
+  border: 1px solid var(--ds-gray-200);
+  border-radius: var(--radius-md);
+  padding: var(--sp-5);
+}
+.compare h4 { margin-bottom: var(--sp-3); }
+.compare ul li::before { display: none; }
+.compare ul { padding: 0; }
+.compare ul li {
+  padding-left: 28px;
+  position: relative;
+  color: var(--ds-gray-700);
+}
+.compare ul li.yes::after,
+.compare ul li.no::after,
+.compare ul li:has(> span.yes)::after,
+.compare ul li:has(> span.no)::after {
+  position: absolute;
+  left: 0;
+  top: 0.32em;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--ds-gray-300);
+  line-height: 1;
+}
+.compare ul li.yes::after,
+.compare ul li:has(> span.yes)::after { content: '\2713'; background: var(--ds-success); }
+.compare ul li.no::after,
+.compare ul li:has(> span.no)::after  { content: '\00D7'; background: var(--ds-destructive); }
+.compare ul li:has(> span.no) { color: var(--ds-gray-500); }
+.compare ul span.yes, .compare ul span.no { color: inherit; }
+.compare .accent {
+  background: #FFFFFF;
+  border-color: var(--ds-gray-200);
+  border-left: 4px solid var(--ds-ink);
+}
+.compare .accent h4 { color: var(--ds-ink); }
+
+/* Buttons / links styled as CTA */
+.btn {
+  display: inline-block;
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--ds-ink);
+  color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: none;
+  font-size: var(--fs-body);
+}
+.btn:hover { background: var(--ds-navy); color: #FFFFFF; }
+.btn.outline {
+  background: transparent;
+  color: var(--ds-ink);
+  border: 1px solid var(--ds-ink);
+  padding: calc(var(--sp-3) - 1px) calc(var(--sp-5) - 1px);
+}
+.btn.outline:hover { background: var(--ds-ink); color: #FFFFFF; }
+
+/* Chip / tag */
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ds-gray-100);
+  color: var(--ds-gray-700);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.chip.sky    { background: rgba(74, 130, 191, 0.10); color: var(--ds-sky); }
+.chip.navy   { background: var(--ds-ink); color: #FFFFFF; }
+.chip.success{ background: rgba(16, 185, 129, 0.14); color: var(--ds-success); }
+.chip.warning{ background: rgba(245, 158, 11, 0.18); color: #B45309; }
+
+/* Logo wordmark — 公式 SVG を mask-image で読み込み、currentColor で塗る */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: inherit;
+}
+.wordmark .mark {
+  width: 28px;
+  height: 28px;
+  -webkit-mask: var(--logo-mask);
+          mask: var(--logo-mask);
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+/* Standalone brand mark — defaults to ink. Dark slides override to white. */
+.brand-logo {
+  display: block;
+  width: 88px;
+  height: 88px;
+  -webkit-mask: var(--logo-mask);
+          mask: var(--logo-mask);
+  background-color: var(--ds-ink);
+}
+.brand-logo.lg { width: 120px; height: 120px; }
+.brand-logo.sm { width: 48px;  height: 48px;  }
+
+section.title    .brand-logo,
+section.section  .brand-logo,
+section.closing  .brand-logo,
+section.bg-navy  .brand-logo {
+  background-color: #FFFFFF;
+}
+
+/* Utility classes */
+.text-center  { text-align: center; }
+.text-right   { text-align: right; }
+.text-muted   { color: var(--ds-gray-500); }
+.text-navy    { color: var(--ds-ink); }
+.text-sky     { color: var(--ds-sky); }
+section.title  .text-muted,
+section.section .text-muted,
+section.closing .text-muted,
+section.bg-navy .text-muted { color: rgba(255, 255, 255, 0.6); }
+.mt-0 { margin-top: 0; } .mt-2 { margin-top: var(--sp-3); } .mt-4 { margin-top: var(--sp-5); } .mt-6 { margin-top: var(--sp-7); }
+.gap-sm { gap: var(--sp-3); } .gap-md { gap: var(--sp-5); } .gap-lg { gap: var(--sp-7); }

@@ -1,0 +1,23 @@
+{
+  "name": "imanect-slide-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "imanect 社内 Marp スライドテンプレート — Imagination × Technology",
+  "type": "module",
+  "scripts": {
+    "dev": "marp --watch --server slides",
+    "preview": "marp --preview slides/starter.md",
+    "build:html": "marp --html -I slides -o dist",
+    "build:pdf": "marp --pdf --allow-local-files --html -I slides -o dist",
+    "build:pptx": "marp --pptx --allow-local-files --html -I slides -o dist",
+    "build:all": "npm run build:html && npm run build:pdf && npm run build:pptx",
+    "build:examples": "marp --pdf --allow-local-files --html -I examples -o dist/examples",
+    "setup:fonts": "node scripts/download-fonts.mjs",
+    "validate": "marp --html -o /tmp/imanect-validate.html slides/starter.md",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.1.2",
+    "rimraf": "^5.0.10"
+  }
+}

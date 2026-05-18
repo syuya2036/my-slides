@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+npm-debug.log*
+
+# Build artifacts that should not be committed by default.
+# Commit specific decks intentionally if needed.
+*.pdf
+*.pptx
+
+# Locally downloaded fonts (optional). The repo works online via Google Fonts @import.
+# Run `npm run setup:fonts` to populate this directory for offline / CI usage.
+assets/fonts/*.woff2
+!assets/fonts/.gitkeep
+
+.env
+.env.local
